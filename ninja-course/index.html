@@ -64,10 +64,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--cy);outline-off
 .xp i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:5px}
 #cap{position:absolute;left:0;right:0;bottom:12%;text-align:center;font-family:var(--display);font-weight:700;font-size:clamp(34px,10vw,56px);line-height:1;pointer-events:none;opacity:0;transform:skewX(-8deg);text-shadow:0 3px 0 rgba(0,0,0,.55),0 0 22px rgba(0,0,0,.6)}
 #cap.ok{color:var(--gold)} #cap.no{color:var(--cy)}
-#cap.go{animation:cap 1.5s ease-out}
+#cap.cgo{animation:cap 1.5s ease-out}
 @keyframes cap{0%{opacity:0;transform:skewX(-8deg) scale(.5)}12%{opacity:1;transform:skewX(-8deg) scale(1.12)}22%{transform:skewX(-8deg) scale(1)}75%{opacity:1}100%{opacity:0;transform:skewX(-8deg) translateY(-14px)}}
 #stage.no3d #cap{position:static;opacity:1;font-size:26px;min-height:0}
-#stage.no3d #cap.go{animation:none}
+#stage.no3d #cap.cgo{animation:none}
 
 /* shared blocks */
 .label{font-size:13px;color:var(--muted);letter-spacing:.08em;font-weight:500}
@@ -122,6 +122,41 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--cy);outline-off
 .pad .ln{grid-column:1/-1;height:3px;background:#1b2440;border-radius:2px}
 .pad i{display:block}
 table.col td.z{color:var(--muted)}
+/* language track */
+.final.lang{background:linear-gradient(100deg,#0d5d8c,#27d3f5);box-shadow:0 5px 0 #0a3d5c}
+.sent{display:flex;flex-wrap:wrap;gap:6px 6px;justify-content:center;font-size:clamp(20px,5.2vw,26px);font-weight:700;line-height:1.3;padding:4px 0}
+.sent.big{font-size:clamp(22px,6vw,30px)}
+.sent .wd{display:inline-block;padding:4px 8px;border-radius:10px}
+.sent button.wd{background:var(--chip);border:2px solid var(--line);cursor:pointer}
+.sent button.wd:disabled{cursor:default}
+.sent .wd.vb{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.sent .wd.right{background:var(--good-bg);border-color:var(--good);color:var(--ink)}
+.sent .wd.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.blank{display:inline-block;min-width:3.2em;border-bottom:3px dashed var(--accent);color:var(--accent);text-align:center}
+.bigw{font-size:clamp(34px,10vw,52px);font-weight:800;text-align:center;letter-spacing:.04em;line-height:1.2}
+.bigw.sm{font-size:clamp(24px,6.5vw,32px)}
+.hw .rl{color:var(--gold)}.hw .ad{color:var(--muted);opacity:.75}
+.rt{font-weight:800;font-size:1.15em;letter-spacing:.12em;color:var(--gold)}
+.opt .rt{color:inherit}
+.famw{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center}
+.trio{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.trio span{background:var(--chip);border:1.5px solid var(--line);border-radius:12px;padding:6px 12px;font-weight:800;font-size:19px;display:flex;flex-direction:column;align-items:center;line-height:1.25}
+.trio span small{font-size:12px;color:var(--muted);font-weight:500}
+.trio span.on{border-color:var(--gold);background:#3a2e0a}
+.ghost.on{border-color:var(--cy);background:#123a52}
+.pgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.pgrid button{padding:8px 0}
+.map2{display:grid;grid-template-columns:auto auto;gap:6px 14px;justify-content:center;font-size:18px}
+.map2 b{color:var(--gold)}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pairs>div{display:flex;flex-direction:column;gap:8px}
+.pairs .done{background:var(--good-bg);border-color:var(--good)}
+.pairs .shk{animation:shake .4s}
+.an{display:flex;flex-direction:column;gap:12px}
+.an .step{display:flex;flex-direction:column;gap:8px;animation:pop .25s ease-out}
+.summ{display:grid;gap:6px}
+.summ div{display:grid;grid-template-columns:5.5em 1fr auto;gap:8px;align-items:center;background:rgba(0,0,0,.18);border-radius:10px;padding:6px 10px}
+.summ i{font-style:normal;font-weight:800}.summ i.ok{color:var(--good)}.summ i.no{color:var(--bad)}
 /* hub buttons, shop tabs, settings */
 .duo,.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .duo .locker,.games .locker{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;border-inline-start:5px solid var(--accent)}
@@ -912,7 +947,7 @@ const SFX={
 };
 function muteBtn(){return `<button class="hb" id="mute" aria-label="צליל">${muted?SPK_OFF:SPK_ON}</button>`}
 function wireMute(){const b=$('#mute');if(b)b.onclick=()=>{muted=!muted;store.set('ninja-mute',muted);b.innerHTML=muted?SPK_OFF:SPK_ON;SFX.click()}}
-function cap(t,cls){const c=$('#cap');c.textContent=t;c.className=cls;void c.offsetWidth;c.classList.add('go')}
+function cap(t,cls){const c=$('#cap');c.textContent=t;c.className=cls;void c.offsetWidth;c.classList.add('cgo')}
 
 /* =====================================================================
    3D STAGE
@@ -1589,6 +1624,301 @@ const COURSE=[
  {id:'shop',name:'שוק הנינג\'ות',ex:'חושבים לפני שמחשבים',story:'לפני הגמר קונים ציוד. מתמודד אמיתי בודק את המחיר הזול ואת היקר לפני שהוא משלם.',gen:[shopA,shopB]},
  {id:'shape',name:'זירת המלבנים',ex:'היקף או שטח?',story:'לשלב הגמר בונים זירה חדשה. כמה גדר (היקף) וכמה שטיח (שטח) צריך?',gen:[shapeA,shapeB,shapeC]}
 ];
+/* =====================================================================
+   LANGUAGE TRACK: verb, root, person, tense, infinitive vs verbal noun
+   ===================================================================== */
+const SOF={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'},TOS={'כ':'ך','מ':'ם','נ':'ן','פ':'ף','צ':'ץ'};
+const hnorm=s=>s.replace(/[ךםןףץ]/g,c=>SOF[c]);
+const fin=s=>s.slice(0,-1)+(TOS[s.slice(-1)]||s.slice(-1));
+const rootTxt=r=>r.split('').join('.');
+const PRON=['אני','אתה','את','הוא','היא','אנחנו','אתם','אתן','הם','הן'];
+const TNS=['עבר','הווה','עתיד'];
+/* regular roots of the basic pattern (קל), no guttural or weak letters. f: future with ו (יכתוב) or without (ילמד) */
+const KAL=[
+ {r:'כתב',f:'o',c:['מכתב לסבתא','סיפור על דרקון','ברכה לחג']},
+ {r:'שמר',f:'o',c:['על הכלב של השכנים','על הספרים בספרייה','מקום בתור']},
+ {r:'גמר',f:'o',c:['את שיעורי הבית','את העבודה בזמן','את הפאזל']},
+ {r:'זכר',f:'o',c:['את כל השירים','את הדרך הביתה','את התשובה הנכונה']},
+ {r:'רקד',f:'o',c:['במסיבה','על הבמה','עם כל החברים']},
+ {r:'שבר',f:'o',c:['כוס זכוכית','את השיא של הכיתה','צלחת במטבח']},
+ {r:'סגר',f:'o',c:['את החלון','את הדלת בשקט','את המחברת']},
+ {r:'בדק',f:'o',c:['את התשובות','את המים בבריכה','את הגלגלים של האופניים']},
+ {r:'שתל',f:'o',c:['עץ בחצר','פרחים בגינה','שתילי עגבניות']},
+ {r:'זרק',f:'o',c:['את הכדור לסל','אבן לאגם','את הקליפות לפח']},
+ {r:'פגש',f:'o',c:['את סבא בפארק','חברים בים','את המאמן החדש']},
+ {r:'מסר',f:'o',c:['את הכדור לשחקן','מכתב למורה','הודעה חשובה']},
+ {r:'פתר',f:'o',c:['את החידה','את התרגיל הקשה','את התעלומה']},
+ {r:'קפצ',f:'o',c:['לבריכה','מעל המכשול','על הטרמפולינה']},
+ {r:'שפכ',f:'o',c:['מים על הפרחים','את המיץ בטעות']},
+ {r:'קטפ',f:'o',c:['תפוזים מהעץ','פרחים בשדה']},
+ {r:'למד',f:'a',c:['שיר חדש','את החומר למבדק','בספרייה']},
+ {r:'לבש',f:'a',c:['מעיל חם','את החולצה החדשה','בגדי ספורט']},
+ {r:'שכב',f:'a',c:['על הדשא','במיטה','על החול בחוף']}
+];
+const ROOT_OK=k=>!'כמנפצ'.includes(k.r[2]);
+function kalForms(k){const R=k.r,[a,b,c]=R.split(''),v=k.f==='o'?'ו':'',F=p=>fin(p+a+b+v+c);
+  return {
+   'עבר':{'אני':R+'תי','אתה':R+'ת','את':R+'ת','הוא':fin(R),'היא':R+'ה','אנחנו':R+'נו','אתם':R+'תם','אתן':R+'תן','הם':R+'ו','הן':R+'ו'},
+   pres:{ms:fin(a+'ו'+b+c),fs:a+'ו'+b+c+'ת',mp:a+'ו'+b+c+'ים',fp:a+'ו'+b+c+'ות'},
+   'עתיד':{'אני':F('א'),'אתה':F('ת'),'את':'ת'+R+'י','הוא':F('י'),'היא':F('ת'),'אנחנו':F('נ'),'אתם':'ת'+R+'ו','הם':'י'+R+'ו'}};
+}
+const presKey=(p,fem)=>p==='אני'?(fem?'fs':'ms'):({'אתה':'ms','הוא':'ms','את':'fs','היא':'fs','אנחנו':'mp','אתם':'mp','הם':'mp','אתן':'fp','הן':'fp'})[p];
+function formOf(k,p,t,fem){const F=kalForms(k);return t==='הווה'?F.pres[presKey(p,fem)]:F[t][p]}
+function validForms(k,p,t){const F=kalForms(k);if(t!=='הווה')return [F[t][p]];return p==='אני'?[F.pres.ms,F.pres.fs]:[F.pres[presKey(p)]]}
+const TIMES={'עבר':['אתמול','לפני שעה','לפני שבוע','שלשום'],'הווה':['עכשיו','כרגע','כל בוקר','בכל הפסקה'],'עתיד':['מחר','בעוד שעה','בעוד שבוע','אחרי החופש']};
+const NSUBJ=[{t:'נועה',p:'היא'},{t:'מאיה',p:'היא'},{t:'שירה',p:'היא'},{t:'יואב',p:'הוא'},{t:'עומר',p:'הוא'},{t:'איתי',p:'הוא'},
+  {t:'הילדים',p:'הם'},{t:'השחקנים',p:'הם'},{t:'הבנות',p:'הן'},{t:'החברות',p:'הן'},{t:'אני ודני',p:'אנחנו'},{t:'אתה ונועה',p:'אתם'},{t:'את ומאיה',p:'אתן'}];
+/* build a sentence with one basic-pattern verb */
+function kalSentence(o){o=o||{};
+  if(o.rootOnly&&!o.k){let s;do{s=kalSentence(Object.assign({},o,{rootOnly:false,k:pick(KAL.filter(ROOT_OK))}))}while(s.verb.length<4);return s}
+  const k=o.k||pick(KAL),t=o.t||pick(TNS);
+  let s;do{s=Math.random()<.55?{t:pick(PRON),pron:true}:pick(NSUBJ);s.p=s.p||s.t}while(t==='עתיד'&&(s.p==='אתן'||s.p==='הן'));
+  const fem=s.p==='אני'?(ST.girl?Math.random()<.75:Math.random()<.25):false,verb=formOf(k,s.p,t,fem),comp=pick(k.c);
+  const time=o.time===undefined?Math.random()<.5:o.time,tw=time?pick(TIMES[t]):'';
+  const pre=(tw?tw.split(' '):[]).concat(s.t.split(' ')),words=pre.concat([verb],comp.split(' '));
+  return {words,vi:pre.length,verb,root:k.r,person:s.p,tense:t,subj:s.t,k,fem,time:tw};
+}
+/* hand-checked sentences with verbs of other patterns, and traps of the same family */
+const CUR=[
+ {s:'אחרי הריצה בפארק דני שתה בקבוק מים',v:'שתה',r:'שתה',p:'הוא',t:'עבר',subj:'דני',trap:'הריצה'},
+ {s:'בהפסקה הבנות שיחקו כדורגל בחצר',v:'שיחקו',r:'שחק',p:'הן',t:'עבר',subj:'הבנות'},
+ {s:'מחר נצייר ציור גדול לכיתה',v:'נצייר',r:'ציר',p:'אנחנו',t:'עתיד',subj:'(אנחנו)',trap:'ציור'},
+ {s:'אתם מדברים בשקט בספרייה',v:'מדברים',r:'דבר',p:'אתם',t:'הווה',subj:'אתם'},
+ {s:'נועה הדליקה את האור בחדר',v:'הדליקה',r:'דלק',p:'היא',t:'עבר',subj:'נועה'},
+ {s:'הילדים מקשיבים לסיפור של המורה',v:'מקשיבים',r:'קשב',p:'הם',t:'הווה',subj:'הילדים',trap:'לסיפור'},
+ {s:'בבוקר התלבשתי מהר מאוד',v:'התלבשתי',r:'לבש',p:'אני',t:'עבר',subj:'(אני)'},
+ {s:'הכוס נשברה על הרצפה',v:'נשברה',r:'שבר',p:'היא',t:'עבר',subj:'הכוס'},
+ {s:'אחרי הבישול אבא ינקה את המטבח',v:'ינקה',r:'נקה',p:'הוא',t:'עתיד',subj:'אבא',trap:'הבישול'},
+ {s:'בשבת נטייל בשמורת הטבע',v:'נטייל',r:'טיל',p:'אנחנו',t:'עתיד',subj:'(אנחנו)'},
+ {s:'את מספרת לנו סיפור מצחיק',v:'מספרת',r:'ספר',p:'את',t:'הווה',subj:'את',trap:'סיפור'},
+ {s:'השחקנים התרגשו לפני המשחק',v:'התרגשו',r:'רגש',p:'הם',t:'עבר',subj:'השחקנים'},
+ {s:'אתם תקשיבו למוזיקה בהפסקה',v:'תקשיבו',r:'קשב',p:'אתם',t:'עתיד',subj:'אתם'},
+ {s:'דנה מבשלת מרק עגבניות',v:'מבשלת',r:'בשל',p:'היא',t:'הווה',subj:'דנה'},
+ {s:'הוא ייכנס לכיתה אחרי הצלצול',v:'ייכנס',r:'כנס',p:'הוא',t:'עתיד',subj:'הוא',trap:'הצלצול'},
+ {s:'אנחנו נפגשנו ליד הספרייה',v:'נפגשנו',r:'פגש',p:'אנחנו',t:'עבר',subj:'אנחנו'},
+ {s:'את תתקלחי אחרי האימון',v:'תתקלחי',r:'קלח',p:'את',t:'עתיד',subj:'את',trap:'האימון'},
+ {s:'אני מרגיש טוב היום',v:'מרגיש',r:'רגש',p:'אני',t:'הווה',subj:'אני'},
+ {s:'הם יתלבשו בבגדי חג',v:'יתלבשו',r:'לבש',p:'הם',t:'עתיד',subj:'הם'},
+ {s:'אחרי הכתיבה נועה כתבה מכתב לחברה',v:'כתבה',r:'כתב',p:'היא',t:'עבר',subj:'נועה',trap:'הכתיבה'}
+];
+function curSentence(){const c=pick(CUR),words=c.s.split(' ');return {words,vi:words.indexOf(c.v),verb:c.v,root:c.r,person:c.p,tense:c.t,subj:c.subj,trap:c.trap,time:''}}
+const anySentence=o=>Math.random()<.5?curSentence():kalSentence(o);
+/* isolated words for root practice (patterns other than the basic one, and connecting letters in front) */
+const ROOTW=[['התלבשתי','לבש'],['מתלבשים','לבש'],['ילבשו','לבש'],['הסתרקה','סרק'],['מסתרקת','סרק'],['התכתבנו','כתב'],['מכתיבה','כתב'],
+ ['סיפרתי','ספר'],['מספרים','ספר'],['דיברנו','דבר'],['ידברו','דבר'],['מדברת','דבר'],['שיחקתם','שחק'],['נשחק','שחק'],['משחקות','שחק'],
+ ['טיילנו','טיל'],['מטיילים','טיל'],['ציירה','ציר'],['תצייר','ציר'],['בישלתי','בשל'],['מבשלים','בשל'],['הדלקנו','דלק'],['תדליק','דלק'],
+ ['מדליקים','דלק'],['הקשבתי','קשב'],['יקשיבו','קשב'],['התרגשנו','רגש'],['מרגישה','רגש'],['הרגשתם','רגש'],['נשברו','שבר'],['נכנסתי','כנס'],
+ ['ייכנסו','כנס'],['נפגשים','פגש'],['ניפגש','פגש'],['התקלחה','קלח'],['יתקלחו','קלח'],['וכתבנו','כתב'],['כשסגרתי','סגר'],['ושמרו','שמר'],['שזרקתי','זרק']];
+const PREFIXW={'וכתבנו':'ו','כשסגרתי':'כש','ושמרו':'ו','שזרקתי':'ש'};
+/* infinitive / verbal noun pairs, with two conjugated verbs of the same family */
+const NV=[['לכתוב','כתיבה','כתבנו','כותבת'],['לשמור','שמירה','שמרתי','שומרים'],['לסגור','סגירה','סגרו','סוגר'],['לבדוק','בדיקה','בדקה','נבדוק'],
+ ['לזרוק','זריקה','זרקתם','זורקת'],['לקפוץ','קפיצה','קפצנו','יקפוץ'],['לשבור','שבירה','שברו','שוברת'],['לשתול','שתילה','שתלנו','שותלים'],
+ ['ללמוד','למידה','למדתי','לומדות'],['ללבוש','לבישה','לבשה','לובשים'],['לזכור','זכירה','זכרנו','זוכר'],['לפגוש','פגישה','פגשתי','נפגוש'],
+ ['לדבר','דיבור','דיברנו','מדברת'],['לספר','סיפור','סיפרה','מספרים'],['לבשל','בישול','בישלתי','מבשל'],['לטייל','טיול','טיילנו','מטיילת'],
+ ['לצייר','ציור','ציירו','מציירים'],['להתלבש','התלבשות','התלבשתי','מתלבשת'],['להתרגש','התרגשות','התרגשנו','מתרגש'],['להדליק','הדלקה','הדלקנו','מדליקה'],
+ ['להקשיב','הקשבה','הקשבתי','מקשיבים'],['להזמין','הזמנה','הזמנו','מזמינה'],['להרגיש','הרגשה','הרגשתי','מרגישים']];
+
+/* ---- helpers ---- */
+function rootIdx(word,root){const w=hnorm(word),r=root.split(''),out=[];let j=0;for(let i=0;i<w.length&&j<3;i++)if(w[i]===r[j]){out.push(i);j++}return j===3?out:null}
+function markRoot(word,root){const ix=rootIdx(word,root)||[];return `<span class="hw">${word.split('').map((ch,i)=>`<span class="${ix.includes(i)?'rl':'ad'}">${ch}</span>`).join('')}</span>`}
+function rootDistract(word,root){
+  const w=hnorm(word).replace(/[^א-ת]/g,''),L=w.length,cons=[],other=[];
+  for(let i=0;i<L;i++)for(let j=i+1;j<L;j++)for(let k=j+1;k<L;k++){const t=w[i]+w[j]+w[k];if(t===root||'כמנפצ'.includes(t[2]))continue;(j===i+1&&k===j+1?cons:other).push(t)}
+  const out=[...new Set(shuffle(cons))].concat(shuffle([...new Set(other)]));
+  const r=root.split('');[[r[1],r[0],r[2]],[r[0],r[2],r[1]],[r[2],r[1],r[0]]].forEach(p=>{const t=p.join('');if(t!==root&&!'כמנפצ'.includes(t[2]))out.push(t)});
+  return [...new Set(out)].filter(t=>t!==root).slice(0,3);
+}
+function sentHTML(sn,o){o=o||{};return `<div class="sent">${sn.words.map((w,i)=>{const last=i===sn.words.length-1;
+  if(o.blank&&i===sn.vi)return `<span class="blank">___</span>`;
+  const cls=(o.mark&&i===sn.vi)?' vb':'';
+  return o.tap?`<button class="wd${cls}" data-i="${i}">${w}${last?'.':''}</button>`:`<span class="wd${cls}">${w}${last?'.':''}</span>`}).join(' ')}</div>`}
+const TCLUE={'עבר':'הפעולה כבר קרתה','הווה':'הפעולה קורה עכשיו','עתיד':'הפעולה עוד תקרה'};
+function tenseTrio(sn){if(!sn.k)return '';const tr=TNS.map(t=>{if(t==='עתיד'&&(sn.person==='אתן'||sn.person==='הן'))return null;return [t,formOf(sn.k,sn.person,t,sn.fem)]}).filter(Boolean);
+  return `<div class="trio">${tr.map(([t,f])=>`<span class="${t===sn.tense?'on':''}"><small>${t}</small>${f}</span>`).join('')}</div>`}
+function whoLine(sn){return sn.subj.startsWith('(')?`במשפט לא כתוב מי עושה, אבל הפועל «${sn.verb}» מגלה: ${sn.person}.`:`מי עושה? «${sn.subj}» → <b>${sn.person}</b>.`}
+
+/* ---- question generators ---- */
+function lVerb(el){
+  const sn=anySentence();
+  el.innerHTML=`<p class="qtext">לוחצים על <em>הפועל</em> במשפט</p>${sentHTML(sn,{tap:true})}<p class="hint">הפועל מספר מה עושים, ויש לו זמן וגוף</p>`;
+  el.querySelectorAll('.wd').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ok=i===sn.vi,w=sn.words[i].replace('.','');
+    el.querySelectorAll('.wd').forEach(x=>{if(+x.dataset.i===sn.vi)x.classList.add('right')});if(!ok)b.classList.add('wrong');
+    let ex=T(`הפועל הוא «<b>${sn.verb}</b>»: יש לו זמן (${sn.tense}) וגוף (${sn.person}).`);
+    if(!ok){const fam=rootIdx(w,sn.root)&&w!==sn.verb;
+      ex+=T(fam?`«${w}» היא מאותה משפחה של מילים, אבל היא <b>שם</b>: אין לה זמן ואין לה גוף.`:`«${w}» לא מספרת מה עושים. אפשר לבדוק: אי אפשר להעביר אותה לזמן אחר.`)}
+    if(sn.k)ex+=T('הטריק: מעבירים את הפועל לזמן אחר, והוא משתנה:')+tenseTrio(sn);
+    answer(ok,ex)});
+}
+function lRoot(el){
+  let word,root,sn=null;
+  if(Math.random()<.5){sn=kalSentence({rootOnly:true});word=sn.verb;root=sn.root}else{[word,root]=pick(ROOTW)}
+  const opts=shuffle([root,...rootDistract(word,root)]).map(r=>({html:`<span class="rt">${rootTxt(r)}</span>`,ok:r===root}));
+  const pf=PREFIXW[word];
+  choice(el,`<p class="qtext">מה <em>השורש</em> של הפועל?</p>${sn?sentHTML(sn,{mark:true}):''}<div class="bigw">${word}</div>`,opts,
+    T('אותיות השורש מסומנות, והתוספות אפורות:')+`<div class="bigw">${markRoot(word,root)}</div>`+E(`<span class="rt">${rootTxt(root)}</span>`)+
+    (pf?T(`«${pf}» בתחילת המילה היא מילת חיבור, היא לא חלק מהפועל.`):T('בודקים במילה אחרת מהמשפחה: כל המילים במשפחה מכילות את שלוש האותיות האלה.')),'two');
+}
+function lPerson(el){
+  const sn=Math.random()<.35?curSentence():kalSentence();
+  if(sn.k&&Math.random()<.45){ /* choose the form that fits the subject */
+    const t=sn.tense,tw=sn.time||pick(TIMES[t]),k=sn.k,good=formOf(k,sn.person,t,sn.fem),bad=new Set(validForms(k,sn.person,t));bad.add(good);
+    const words=(sn.time?sn.words:tw.split(' ').concat(sn.words)),vi=sn.time?sn.vi:sn.vi+tw.split(' ').length,s2=Object.assign({},sn,{words,vi});
+    const pool=[];PRON.forEach(p=>{if(p===sn.person)return;const f=t==='הווה'?formOf(k,p,t,false):(kalForms(k)[t][p]);if(f&&!bad.has(f))pool.push(f)});
+    if(t==='הווה'){const F=kalForms(k);Object.values(F.pres).forEach(f=>{if(!bad.has(f))pool.push(f)})}
+    const ds=[...new Set(shuffle(pool))].slice(0,3);
+    choice(el,`<p class="qtext">איזה פועל מתאים למשפט?</p>${sentHTML(s2,{blank:true})}`,shuffle([good,...ds]).map(f=>({html:f,ok:f===good})),
+      T(whoLine(sn))+T(`בזמן ${t}, הפועל של «${sn.person}» הוא «<b>${good}</b>».`),'two');
+    return}
+  const ds=shuffle(PRON.filter(p=>p!==sn.person)).slice(0,3);
+  choice(el,`<p class="qtext">מה <em>שם הגוף</em> של הפועל?</p>${sentHTML(sn,{mark:true})}`,shuffle([sn.person,...ds]).map(p=>({html:p,ok:p===sn.person})),
+    T(whoLine(sn))+(sn.tense==='הווה'?T('בהווה הפועל לבד לא מגלה בדיוק מי עושה, לכן מחפשים את התשובה במשפט.'):''),'two');
+}
+function lTense(el){
+  if(Math.random()<.3){ /* which one is in ... */
+    let sn;do{sn=kalSentence({time:false})}while(sn.person==='אתן'||sn.person==='הן');
+    const want=pick(TNS),fs=TNS.map(t=>[t,formOf(sn.k,sn.person,t,sn.fem)]);
+    choice(el,`<p class="qtext">איזה פועל הוא בזמן <em>${want}</em>?</p>`,shuffle(fs.map(([t,f])=>({html:`${sn.subj.startsWith('(')?'':sn.subj+' '}${f}`,ok:t===want}))),
+      T(`${want}: ${TCLUE[want]}. אפשר להוסיף לפני המשפט «${TIMES[want][0]}» ולבדוק שזה נשמע נכון.`)+tenseTrio(Object.assign({},sn,{tense:want})));
+    return}
+  const sn=Math.random()<.4?curSentence():kalSentence({time:Math.random()<.3});
+  choice(el,`<p class="qtext">באיזה <em>זמן</em> הפועל?</p>${sentHTML(sn,{mark:true})}`,TNS.map(t=>({html:t,ok:t===sn.tense})),
+    T(`«${sn.verb}»: ${TCLUE[sn.tense]}, לכן הזמן הוא <b>${sn.tense}</b>.`)+(sn.k?tenseTrio(sn):T(`בודקים: «${TIMES[sn.tense][0]} ${sn.verb}» נשמע נכון.`)));
+}
+function lNV(el){
+  const [inf,noun,f1,f2]=pick(NV),v=ri(0,3);
+  const why=`«${inf}» הוא <b>שם הפועל</b>: מתחיל ב-ל, בלי זמן ובלי גוף. «${noun}» הוא <b>שם הפעולה</b>: שם של הפעולה, ואפשר לשים לפניו ה (ה${noun}).`;
+  if(v===0){const w=pick([inf,noun,f1,f2]),kind=w===inf?'שם פועל':w===noun?'שם פעולה':'פועל';
+    choice(el,`<p class="qtext">מה המילה הזאת?</p><div class="bigw">${w}</div>`,['שם פועל','שם פעולה','פועל'].map(x=>({html:x,ok:x===kind})),
+      T(kind==='פועל'?`«${w}» הוא פועל: יש לו זמן וגוף.`:'')+T(why))}
+  else if(v===1)choice(el,`<p class="qtext">מה <em>שם הפעולה</em> של «${inf}»?</p>`,shuffle([noun,inf,f1,f2]).map(x=>({html:x,ok:x===noun})),T(why),'two');
+  else if(v===2)choice(el,`<p class="qtext">מה <em>שם הפועל</em> של «${noun}»?</p>`,shuffle([inf,noun,f1,f2]).map(x=>({html:x,ok:x===inf})),T(why),'two');
+  else{const needInf=Math.random()<.5,s=needInf?`אני ממש רוצה ___ עכשיו.`:`אחרי ה___ הלכנו הביתה.`;
+    choice(el,`<p class="qtext">איזו מילה משלימה את המשפט?</p><div class="sent">${s.replace('___','<span class="blank">___</span>')}</div>`,shuffle([inf,noun,f1]).map(x=>({html:x,ok:x===(needInf?inf:noun)})),
+      T(needInf?`אחרי «רוצה» בא שם הפועל: «אני רוצה ${inf}».`:`אחרי «ה» בא שם הפעולה: «אחרי ה${noun}».`)+T(why),'two')}
+}
+function lFull(el){
+  const sn=anySentence({rootOnly:true}),res=[];
+  el.innerHTML=`<p class="qtext">ניתוח פועל מלא, כמו במבדק</p>${sentHTML(sn,{tap:true})}<div class="an" id="an"></div>`;
+  const an=el.querySelector('#an');
+  const step=(n,title,opts,done)=>{const d=document.createElement('div');d.className='step';
+    d.innerHTML=`<div class="qtag">שלב ${n} מתוך 4 · ${title}</div><div class="opts two">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${o.html}</button>`).join('')}</div>`;an.appendChild(d);
+    d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.i];d.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(opts[+x.dataset.i].ok)x.classList.add('right')});
+      if(!o.ok)b.classList.add('wrong');o.ok?SFX.good():SFX.bad();res.push(o.ok);done()});d.scrollIntoView({behavior:'smooth',block:'nearest'})};
+  const finish=()=>{const all=res.every(Boolean),row=(n,a,b)=>`<div><span>${n}</span><b>${b}</b>${a?'<i class="ok">✓</i>':'<i class="no">✗</i>'}</div>`;
+    answer(all,`<div class="summ">${row('הפועל',res[0],sn.verb)}${row('השורש',res[1],`<span class="rt">${rootTxt(sn.root)}</span>`)}${row('שם הגוף',res[2],sn.person)}${row('הזמן',res[3],sn.tense)}</div>`+
+      (all?'':`<div class="bigw">${markRoot(sn.verb,sn.root)}</div>`+T(whoLine(sn))+T(`${TCLUE[sn.tense]}: ${sn.tense}.`)))};
+  const s4=()=>step(4,'מה הזמן?',TNS.map(t=>({html:t,ok:t===sn.tense})),finish);
+  const s3=()=>step(3,'מה שם הגוף?',shuffle([sn.person,...shuffle(PRON.filter(p=>p!==sn.person)).slice(0,3)]).map(p=>({html:p,ok:p===sn.person})),s4);
+  const s2=()=>step(2,'מה השורש?',shuffle([sn.root,...rootDistract(sn.verb,sn.root)]).map(r=>({html:`<span class="rt">${rootTxt(r)}</span>`,ok:r===sn.root})),s3);
+  const hd=document.createElement('div');hd.className='qtag';hd.textContent='שלב 1 מתוך 4 · לוחצים על הפועל במשפט';an.appendChild(hd);
+  el.querySelectorAll('.wd').forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===sn.vi;el.querySelectorAll('.wd').forEach(x=>{x.disabled=true;if(+x.dataset.i===sn.vi)x.classList.add('right')});
+    if(!ok)b.classList.add('wrong');ok?SFX.good():SFX.bad();res.push(ok);s2()});
+}
+const LANG=[
+ {id:'l_verb',name:'צייד הפעלים',ex:'מוצאים את הפועל במשפט',story:'בכל משפט במסלול מתחבא פועל אחד. מי שמוצא אותו עובר את המכשול!',gen:[lVerb]},
+ {id:'l_root',name:'חושפי השורשים',ex:'שלוש אותיות השורש',story:'לכל פועל יש שורש של שלוש אותיות, מוסתר בין התוספות. חושפים אותו ועוברים!',gen:[lRoot]},
+ {id:'l_person',name:'מי עושה? שם הגוף',ex:'אני, אתה, היא, אנחנו...',story:'כל פועל מספר גם מי עושה את הפעולה. מגלים מי, ועוברים את המכשול.',gen:[lPerson]},
+ {id:'l_tense',name:'מכונת הזמן',ex:'עבר, הווה או עתיד',story:'מכונת הזמן מערבבת את המשפטים. צריך לדעת מתי כל פעולה קורית.',gen:[lTense]},
+ {id:'l_nv',name:'שם פועל או שם פעולה',ex:'לכתוב או כתיבה?',story:'שתי מילים שנראות דומות, אבל הן לא אותו דבר. לומדים להבדיל ביניהן.',gen:[lNV]},
+ {id:'l_full',name:'ניתוח פועל מלא',ex:'ארבעת השלבים, כמו במבדק',story:'השלב של האלופים: מוצאים את הפועל, השורש, הגוף והזמן, הכול באותו משפט.',gen:[lFull]}
+];
+const ALLC=()=>COURSE.concat(LANG);
+const isBoss=id=>id==='boss'||id==='lboss';
+const trackOf=id=>id==='lboss'||String(id).startsWith('l_')?LANG:COURSE;
+
+/* ---- lessons ---- */
+Object.assign(LESSONS,{
+ l_verb:[
+  {t:'מה זה פועל?',h:`<p>פועל היא מילה שמספרת <b>מה עושים</b> או <b>מה קורה</b>.</p><div class="rule">לכל פועל יש <b>זמן</b> (מתי זה קורה) ו<b>גוף</b> (מי עושה).</div>
+   <p>נסו בעצמכם: לוחצים על הפועל במשפט.</p><div id="lvd"></div><div id="lvm" style="text-align:center"></div><button class="ghost" id="lvn">משפט אחר</button>`,
+   init(){const S2=[['אחרי הריצה נועה שתתה מים קרים',3],['הכלב של יואב קפץ לבריכה',3],['מחר נצייר ציור ענק',1],['הבנות שרות שיר יפה',1]];let k=0;
+     const draw=()=>{const [s,vi]=S2[k],w=s.split(' ');$('#lvd').innerHTML=`<div class="sent">${w.map((x,i)=>`<button class="wd" data-i="${i}">${x}</button>`).join(' ')}</div>`;$('#lvm').innerHTML='';
+       $('#lvd').querySelectorAll('.wd').forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===vi;b.classList.add(ok?'right':'wrong');
+         $('#lvm').innerHTML=ok?'<p class="ok-msg">נכון! זה הפועל.</p>':'<p class="hint">זאת לא פועל. מה עושים במשפט?</p>';ok?SFX.good():SFX.bad()})};
+     $('#lvn').onclick=()=>{k=(k+1)%S2.length;SFX.click();draw()};draw()}},
+  {t:'הטריק: מעבירים לזמן אחר',h:`<p>לא בטוחים אם מילה היא פועל? מנסים להעביר אותה לזמן אחר.</p>
+   <div class="rule">אם המילה משתנה לפי הזמן, היא פועל.</div>
+   <div class="trio"><span><small>עבר</small>כתבה</span><span class="on"><small>הווה</small>כותבת</span><span><small>עתיד</small>תכתוב</span></div><p class="ok-msg" style="text-align:center">«כתבה» משתנה לפי הזמן: פועל ✓</p>
+   <div class="trap"><b>«מכתב»</b> לא משתנה לפי הזמן: אין «מכתב של אתמול» ו«מכתב של מחר». זה שם של חפץ, לא פועל.</div>`},
+  {t:'מלכודת: מילים מאותה משפחה',h:`<div class="sent"><span class="wd">אחרי</span> <span class="wd">הכתיבה</span> <span class="wd">נועה</span> <span class="wd vb">כתבה</span> <span class="wd">מכתב.</span></div>
+   <p>במשפט יש שלוש מילים מהמשפחה של כ.ת.ב, אבל רק אחת היא פועל:</p>
+   <div class="rule">«הכתיבה» היא שם של פעולה. «מכתב» הוא שם של חפץ. לשניהם אין זמן ואין גוף.</div>
+   <div class="rule">«כתבה» מספרת מה נועה עשתה, ומתי (עבר): זה הפועל.</div>
+   <div class="trap"><b>סימן טוב:</b> לפני שם אפשר לשים ה (הכתיבה, המכתב). לפני פועל אי אפשר.</div>`}
+ ],
+ l_root:[
+  {t:'מה זה שורש?',h:`<p>לכל משפחה של מילים יש <b>שורש</b>: שלוש אותיות שנמצאות בכל המילים של המשפחה, באותו סדר.</p>
+   <div class="ctrl" id="fams"></div><div id="famw" class="famw"></div><div id="famr" style="text-align:center"></div>`,
+   init(){const F={'כתב':['כתבתי','נכתוב','כותבים','מכתב','כתיבה'],'לבש':['לבשה','התלבשתי','מלבוש','לובשים','לבישה'],'שמר':['שמרנו','ישמור','שומרת','משמר','שמירה']};
+     const draw=r=>{$('#fams').innerHTML=Object.keys(F).map(k=>`<button class="ghost ${k===r?'on':''}" data-r="${k}">${rootTxt(k)}</button>`).join('');
+       $('#famw').innerHTML=F[r].map(w=>`<span class="bigw sm">${markRoot(w,r)}</span>`).join('');$('#famr').innerHTML=`<p>השורש: <span class="rt">${rootTxt(r)}</span></p>`;
+       $('#fams').querySelectorAll('button').forEach(b=>b.onclick=()=>{SFX.click();draw(b.dataset.r)})};draw('כתב')}},
+  {t:'מורידים את התוספות',h:`<div class="stepbox"></div><button class="ghost stepbtn"></button>
+   <div class="rule">תוספות בהתחלה: א, ת, י, נ (בעתיד), מ (בהווה), ה, הת.</div><div class="rule">תוספות בסוף: תי, ת, ה, נו, תם, תן, ו, ים, ות.</div>`,
+   init(el){stepper(el,[`<p>מסתכלים על המילה:</p><div class="bigw">התלבשתי</div>`,
+     `<p>מורידים מההתחלה את התוספת <b>הת</b>:</p><div class="bigw"><span class="hw"><span class="ad">הת</span><span class="rl">לבשתי</span></span></div>`,
+     `<p>מורידים מהסוף את התוספת <b>תי</b> (של אני):</p><div class="bigw"><span class="hw"><span class="ad">הת</span><span class="rl">לבש</span><span class="ad">תי</span></span></div>`,
+     `<p>נשאר השורש:</p><div class="eqs"><span class="rt">ל.ב.ש</span></div><p class="ok-msg">בודקים: לבוש, לבשה, ללבוש. כולן מהמשפחה ✓</p>`],SFX.good)}},
+  {t:'מלכודות של שורש',h:`<div class="trap"><b>ו, ש, כש</b> בתחילת מילה הן מילות חיבור, לא חלק מהפועל: <span class="hw"><span class="ad">ו</span><span class="rl">כתב</span><span class="ad">נו</span></span> → כ.ת.ב</div>
+   <div class="trap"><b>אותה אות פעמיים:</b> במילה «כתבתי» יש שתי ת. אחת בשורש (כ.ת.ב), ואחת בתוספת (תי).</div>
+   <div class="rule">אם לא בטוחים, מחפשים מילה אחרת מהמשפחה ובודקים אילו אותיות נשארות בכולן.</div>`}
+ ],
+ l_person:[
+  {t:'עשרה גופים',h:`<p>שם הגוף אומר <b>מי</b> עושה את הפעולה. לוחצים על גוף ורואים את הפועל:</p>
+   <div class="pgrid" id="pg"></div><div id="pv" class="trio"></div>
+   <div class="rule">אני, אנחנו: מדברים על עצמנו. אתה, את, אתם, אתן: מדברים אל מישהו. הוא, היא, הם, הן: מדברים על מישהו.</div>`,
+   init(){const k=KAL[0];const draw=p=>{$('#pg').innerHTML=PRON.map(x=>`<button class="ghost ${x===p?'on':''}" data-p="${x}">${x}</button>`).join('');
+     $('#pv').innerHTML=`<span><small>עבר</small>${p} ${formOf(k,p,'עבר')}</span><span><small>הווה</small>${p} ${formOf(k,p,'הווה',p==='אני'&&ST.girl)}</span>`;
+     $('#pg').querySelectorAll('button').forEach(b=>b.onclick=()=>{SFX.click();draw(b.dataset.p)})};draw('אנחנו')}},
+  {t:'מי עושה?',h:`<p>שואלים: <b>מי</b> עושה? ומחליפים את התשובה במילת גוף:</p>
+   <div class="map2"><span>נועה</span><b>היא</b><span>יואב</span><b>הוא</b><span>הילדים</span><b>הם</b><span>הבנות</span><b>הן</b><span>אני ודני</span><b>אנחנו</b><span>אתה ונועה</span><b>אתם</b></div>
+   <div class="rule">קבוצה של בנים ובנות יחד: הם, או אתם.</div>`},
+  {t:'בהווה מחפשים במשפט',h:`<p>בעבר ובעתיד הפועל עצמו מגלה מי עושה: כתב<b>נו</b> → אנחנו, <b>נ</b>כתוב → אנחנו.</p>
+   <div class="trap"><b>בהווה זה לא מספיק:</b> «כותב» יכול להיות אני, אתה או הוא. «כותבת» יכולה להיות אני, את או היא.</div>
+   <div class="rule">לכן בהווה מחפשים במשפט מי עושה: «עכשיו <b>את</b> כותבת» → את.</div>`}
+ ],
+ l_tense:[
+  {t:'עבר, הווה, עתיד',h:`<div class="ctrl" id="tb"></div><div class="sent big" id="ts"></div><button class="ghost" id="tn">פועל אחר</button>`,
+   init(){let k=KAL[0],t='הווה';const W={'עבר':'אתמול','הווה':'עכשיו','עתיד':'מחר'};
+     const draw=()=>{$('#tb').innerHTML=TNS.map(x=>`<button class="ghost ${x===t?'on':''}" data-t="${x}">${x}</button>`).join('');
+       $('#ts').innerHTML=`<span class="wd">${W[t]}</span> <span class="wd">אני</span> <span class="wd vb">${formOf(k,'אני',t,ST.girl)}</span> <span class="wd">${k.c[0]}.</span>`;
+       $('#tb').querySelectorAll('button').forEach(b=>b.onclick=()=>{t=b.dataset.t;SFX.click();draw()})};
+     $('#tn').onclick=()=>{let n;do{n=pick(KAL)}while(n===k);k=n;SFX.click();draw()};draw()}},
+  {t:'סימנים בתוך הפועל',h:`<div class="rule"><b>עתיד:</b> מתחיל באחת האותיות <b>א, ת, י, נ</b> (אית"ן): אכתוב, תכתוב, יכתוב, נכתוב.</div>
+   <div class="rule"><b>הווה:</b> לרוב יש ו אחרי האות הראשונה (כותב), או מ בהתחלה (מדבר, מתלבש). בסוף: ת, ים, ות.</div>
+   <div class="rule"><b>עבר:</b> הסוף מספר מי עשה: כתב<b>תי</b>, כתב<b>נו</b>, כתב<b>ו</b>.</div>`},
+  {t:'מלכודת: לא כל נ היא עתיד',h:`<div class="trap"><b>נ</b>שברה, <b>נ</b>כנסנו, <b>נ</b>פגשו מתחילים ב-נ, אבל הם כבר קרו: הם בעבר!</div>
+   <div class="rule">הבדיקה הכי בטוחה: מוסיפים לפני המשפט «אתמול», «עכשיו» או «מחר», ובודקים מה נשמע נכון.</div>
+   <div class="eqs" style="color:var(--good)">אתמול הכוס נשברה ✓</div><div class="eqs" style="color:var(--bad)">מחר הכוס נשברה ✗</div>`}
+ ],
+ l_nv:[
+  {t:'שם הפועל',h:`<p><b>שם הפועל</b> הוא הפועל בלי זמן ובלי גוף. הוא כמעט תמיד מתחיל ב-<b>ל</b>:</p>
+   <div class="trio"><span>לכתוב</span><span>לרקוד</span><span>להתלבש</span><span>להדליק</span></div>
+   <div class="rule">הוא בא אחרי מילים כמו רוצה, אוהב, צריך, יכול: «אני רוצה <b>לכתוב</b>».</div>`},
+  {t:'שם הפעולה',h:`<p><b>שם הפעולה</b> הוא השם של הפעולה, כמו שם של חפץ:</p>
+   <div class="trio"><span>כתיבה</span><span>שמירה</span><span>טיול</span><span>התלבשות</span><span>הדלקה</span></div>
+   <div class="rule">אפשר לשים לפניו ה: <b>ה</b>כתיבה, <b>ה</b>טיול. לפני שם הפועל אי אפשר: «הלכתוב» ✗.</div>
+   <div class="trap"><b>לזכור:</b> «לכתוב» = שם הפועל. «כתיבה» = שם הפעולה. «כתבה» = פועל עם זמן וגוף.</div>`},
+  {t:'מתאימים זוגות',h:`<p>לוחצים על שם פועל, ואז על שם הפעולה שלו.</p><div class="pairs" id="pr"></div><div id="prm" style="text-align:center"></div>`,
+   init(){const P=shuffle(NV.slice()).slice(0,4),L=shuffle(P.map(p=>p[0])),R=shuffle(P.map(p=>p[1]));let sel=null,done=0;
+     $('#pr').innerHTML=`<div>${L.map(x=>`<button class="ghost" data-a="${x}">${x}</button>`).join('')}</div><div>${R.map(x=>`<button class="ghost" data-b="${x}">${x}</button>`).join('')}</div>`;
+     $('#pr').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(b.disabled)return;$('#pr').querySelectorAll('[data-a]').forEach(x=>x.classList.remove('on'));b.classList.add('on');sel=b;SFX.click()});
+     $('#pr').querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{if(!sel||b.disabled)return;const ok=P.some(p=>p[0]===sel.dataset.a&&p[1]===b.dataset.b);
+       if(ok){[sel,b].forEach(x=>{x.disabled=true;x.classList.remove('on');x.classList.add('done')});sel=null;done++;SFX.good();if(done===4)$('#prm').innerHTML='<p class="ok-msg">כל הזוגות נמצאו!</p>'}
+       else{SFX.bad();b.classList.add('shk');setTimeout(()=>b.classList.remove('shk'),400)}})}}
+ ],
+ l_full:[
+  {t:'ארבעה שלבים',h:`<p>במבדק מקבלים משפט, ועונים על ארבע שאלות, לפי הסדר:</p>
+   <div class="rule">1. מוצאים את <b>הפועל</b>: מה עושים?</div><div class="rule">2. מוצאים את <b>השורש</b>: מורידים את התוספות.</div>
+   <div class="rule">3. <b>שם הגוף</b>: מי עושה?</div><div class="rule">4. <b>הזמן</b>: מתי? עבר, הווה או עתיד.</div>`},
+  {t:'פותרים יחד',h:`<div class="sent"><span class="wd">מחר</span> <span class="wd vb">נצייר</span> <span class="wd">ציור</span> <span class="wd">גדול</span> <span class="wd">לכיתה.</span></div><div class="stepbox"></div><button class="ghost stepbtn"></button>`,
+   init(el){stepper(el,[`<p><b>1. הפועל:</b> «נצייר». הוא מספר מה נעשה. («ציור» הוא שם, אין לו זמן.)</p>`,
+     `<p><b>2. השורש:</b> מורידים את נ מההתחלה:</p><div class="bigw">${markRoot('נצייר','ציר')}</div><div class="eqs"><span class="rt">צ.י.ר</span></div>`,
+     `<p><b>3. שם הגוף:</b> נצייר = <b>אנחנו</b> נצייר. ה-נ בהתחלה מגלה.</p>`,
+     `<p><b>4. הזמן:</b> «מחר», והפועל מתחיל ב-נ של אית"ן: <b>עתיד</b>.</p><p class="ok-msg">ככה עונים על כל ארבעת השלבים!</p>`],SFX.good)}}
+ ]
+});
+
 let S=null,L=null;
 const bossLen=()=>Math.min(12,ST.len*2);
 const starsHtml=n=>[0,1,2].map(i=>`<span class="${i<(n||0)?'':'off'}">★</span>`).join('');
@@ -1609,13 +1939,17 @@ function home(){
     <button class="locker" id="lock"><b>החנות</b><span>תלבושות, כובעים, מסכות, גלימות וריקודים</span></button>
     <button class="locker gem" id="mult"><b>אימון לוח הכפל</b><span>משחקונים קצרים שמזכים ביהלומים</span></button>
   </div>
-  <div class="label">המסלול · בכל מכשול לומדים טריק ואז רצים</div>
+  <div class="label">לשון · הכנה למבדק על הפועל</div>
+  <div class="stglist">${LANG.map((c,i)=>`<button class="stg s${b[c.id]||0}" data-id="${c.id}"><span class="no">${i+1}</span><span><b>${c.name}</b><span class="ex">${c.ex}</span></span><span class="st">${starsHtml(b[c.id])}</span></button>`).join('')}</div>
+  <button class="final lang" id="lboss"><span><b>מבדק הלשון</b><small>10 מכשולים מכל הנושאים, כמו במבדק${b.lboss!=null?` · שיא: ${b.lboss} נקיים`:''}</small></span><span class="bz"></span></button>
+  <div class="label">חשבון · בכל מכשול לומדים טריק ואז רצים</div>
   <div class="stglist">${COURSE.map((c,i)=>`<button class="stg s${b[c.id]||0}" data-id="${c.id}"><span class="no">${i+1}</span><span><b>${c.name}</b><span class="ex">${c.ex}</span></span><span class="st">${starsHtml(b[c.id])}</span></button>`).join('')}</div>
   <button class="final" id="boss"><span><b>שלב הגמר</b><small>${bossLen()} מכשולים מכל הסוגים, עד הבאזר שבראש הקיר${b.boss!=null?` · שיא: ${b.boss} נקיים`:''}</small></span><span class="bz"></span></button>
   <div class="label">ארון הגביעים · ${BADGES.filter(x=>ST.badges[x.id]).length} מתוך ${BADGES.length}</div>
   <div class="medals">${BADGES.map(x=>`<div class="medal ${ST.badges[x.id]?'':'off'}">${MEDAL(!!ST.badges[x.id])}<b>${x.n}</b><span>${x.d}</span></div>`).join('')}</div>`;
   app.querySelectorAll('.stg').forEach(n=>n.onclick=()=>{SFX.click();openLesson(n.dataset.id)});
   $('#boss').onclick=()=>{SFX.click();startRun('boss')};
+  $('#lboss').onclick=()=>{SFX.click();startRun('lboss')};
   $('#lock').onclick=()=>{SFX.click();shop()};
   $('#mult').onclick=()=>{SFX.click();mult()};
   window.scrollTo(0,0);
@@ -1915,7 +2249,7 @@ function gBal(){
 
 /* ---------- lesson ---------- */
 function topbar(title){return `<div class="top"><button class="hb" id="back" aria-label="חזרה למפה">${XIC}</button><h2>${title}</h2>${muteBtn()}</div>`}
-function openLesson(id){L={c:COURSE.find(x=>x.id===id),i:0};stageMode('off');renderLesson()}
+function openLesson(id){L={c:ALLC().find(x=>x.id===id),i:0};stageMode('off');renderLesson()}
 function renderLesson(){
   const {c,i}=L,ls=LESSONS[c.id],sl=ls[i],last=i===ls.length-1,seen=ST.best[c.id]!=null;
   app.innerHTML=topbar(c.name)+
@@ -1936,7 +2270,8 @@ function renderLesson(){
 function startRun(id){
   let list=[];
   if(id==='boss'){const n=bossLen();for(let k=0;k<n;k++){const c=COURSE[k%COURSE.length];list.push([c.id,pick(c.gen)])}shuffle(list)}
-  else{const c=COURSE.find(x=>x.id===id);for(let k=0;k<ST.len;k++)list.push([id,c.gen[k%c.gen.length]]);shuffle(list)}
+  else if(id==='lboss'){const ids=['l_verb','l_root','l_root','l_person','l_person','l_tense','l_tense','l_full','l_full','l_nv'];ids.forEach(x=>{const c=LANG.find(q=>q.id===x);list.push([x,pick(c.gen)])});shuffle(list)}
+  else{const c=ALLC().find(x=>x.id===id);for(let k=0;k<ST.len;k++)list.push([id,c.gen[k%c.gen.length]]);shuffle(list)}
   S={id,list,i:0,n:list.length,ok:0,coins:0,streak:0,maxStreak:0,res:[],tries:0};
   stageMode('run');$('#pre').innerHTML='';if(G.ok)buildCourse(S.n);
   SFX.whistle();renderQ();
@@ -1948,7 +2283,7 @@ function hudRun(done){
 }
 function renderQ(){
   if(S.i>=S.n)return results();
-  const [cid,g]=S.list[S.i],c=COURSE.find(x=>x.id===cid);
+  const [cid,g]=S.list[S.i],c=ALLC().find(x=>x.id===cid);
   hudRun();
   app.innerHTML=`<div class="card" id="card"><div class="qtag">${c.name} · מכשול ${S.i+1} מתוך ${S.n}${S.tries?' · ניסיון נוסף':''}</div><div id="q" style="display:flex;flex-direction:column;gap:14px"></div></div><div id="fbx"></div>`;
   g($('#q'));
@@ -1969,7 +2304,7 @@ function answer(ok,html){
     fbx.innerHTML=`<div class="fb ${ok?'ok':'no'}"><h2>${ok?(first?pick(['מעבר נקי!','נחיתה מושלמת!','בול!',gx('כמו אלוף!','כמו אלופה!')]):pick(['עברת!','הפעם זה הצליח!','ככה עושים את זה!']))+` <small>+${gain}${gain>10?' בונוס רצף':''}</small>`:pick(['שפלאש! נפלת למים','אופס, רטוב!','כמעט עברת!'])}</h2>
       ${ok?'':`<p>${gx('המתמודד טיפס','המתמודדת טיפסה')} חזרה לתחילת המכשול. ${gx('בוא','בואי')} נבין מה קרה, ואז ננסה שאלה דומה:</p>`}<div>${html}</div>
       <button class="next" id="nx">${last?'לתוצאות':ok?'למכשול הבא':'לנסות שוב את המכשול'}</button>
-      ${!ok&&S.id!=='boss'&&S.tries>=2?'<button class="link" id="rl2">לחזור לאימון של המכשול</button>':''}</div>`;
+      ${!ok&&!isBoss(S.id)&&S.tries>=2?'<button class="link" id="rl2">לחזור לאימון של המכשול</button>':''}</div>`;
     $('#nx').onclick=()=>{SFX.click();if(G.running)G.fast=true;renderQ()};
     const rl=$('#rl2');if(rl)rl.onclick=()=>{SFX.click();openLesson(S.id)};
     fbx.firstChild.scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -1982,22 +2317,22 @@ function answer(ok,html){
   }else{ok?SFX.good():SFX.bad();cap(ok?pick(OKCAP):pick(NOCAP),ok?'ok':'no');show()}
 }
 function results(){
-  const n=S.n,p=S.ok/n,stars=p>=.99?3:p>=.66?2:p>=.33?1:0,boss=S.id==='boss';
+  const n=S.n,p=S.ok/n,stars=p>=.99?3:p>=.66?2:p>=.33?1:0,boss=isBoss(S.id);
   const bonus=[];
   if(S.ok===n)bonus.push(['ריצה נקייה',20]);
   if(!boss&&stars===3&&(ST.best[S.id]||0)<3)bonus.push(['3 כוכבים בפעם הראשונה',30]);
   const today=dayStr();if(ST.lastDay!==today){const y=new Date();y.setDate(y.getDate()-1);ST.days=ST.lastDay===dayStr(y)?(ST.days||0)+1:1;ST.lastDay=today;bonus.push(['בונוס אימון יומי',20])}
   const total=S.coins+bonus.reduce((a,b)=>a+b[1],0);ST.coins+=total;
   const r0=rankOf(ST.xp);ST.xp+=S.ok;const r1=rankOf(ST.xp);
-  if(boss){if(ST.best.boss==null||S.ok>ST.best.boss)ST.best.boss=S.ok}else if(ST.best[S.id]==null||stars>ST.best[S.id])ST.best[S.id]=stars;
+  if(boss){if(ST.best[S.id]==null||S.ok>ST.best[S.id])ST.best[S.id]=S.ok}else if(ST.best[S.id]==null||stars>ST.best[S.id])ST.best[S.id]=stars;
   const newB=[],give=id=>{if(!ST.badges[id]){ST.badges[id]=1;newB.push(BADGES.find(b=>b.id===id))}};
   if(S.ok===n)give('clean');if(S.maxStreak>=5)give('fire');if(boss&&S.ok>=n-2)give('buzzer');if(COURSE.every(c=>ST.best[c.id]>=3))give('stars');if(ST.days>=3)give('days');
   save();
-  const idx=COURSE.findIndex(x=>x.id===S.id),nxt=boss?null:COURSE[idx+1],id=S.id,dn=SHOP.dance.items.find(d=>d.id===ST.dance);
+  const TRK=trackOf(S.id),idx=TRK.findIndex(x=>x.id===S.id),nxt=boss?null:TRK[idx+1],id=S.id,dn=SHOP.dance.items.find(d=>d.id===ST.dance);
   hudRun(true);
   app.innerHTML=`<div class="card">
     <div class="stars">${starsHtml(stars)}</div>
-    <div class="res"><b>${S.ok} מעברים נקיים מתוך ${n}</b>${boss?'שלב הגמר':COURSE[idx].name} · מעבר נקי הוא מעבר בניסיון הראשון</div>
+    <div class="res"><b>${S.ok} מעברים נקיים מתוך ${n}</b>${boss?(S.id==='lboss'?'מבדק הלשון':'שלב הגמר'):TRK[idx].name} · מעבר נקי הוא מעבר בניסיון הראשון</div>
     <h2 style="font-size:30px;text-align:center">${stars===3?`עברת את המסלול ${gx('כמו אלוף','כמו אלופה')}!`:stars===2?'כמעט מושלם! עוד ריצה ל-3 כוכבים':'הגעת לבאזר! עוד ריצה תוסיף כוכבים'}</h2>
     <div class="pay"><div><span>מעברים ורצפים</span><span>${COIN}${S.coins}</span></div>${bonus.map(b=>`<div><span>${b[0]}</span><span>${COIN}${b[1]}</span></div>`).join('')}<div class="tot"><span>סך הכול בריצה</span><span>${COIN}${total}</span></div></div>
     ${r1>r0?`<div class="up">עלית דרגה!<b>${rankName(r1)}</b></div>`:''}
